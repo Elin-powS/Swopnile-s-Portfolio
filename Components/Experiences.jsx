@@ -300,10 +300,10 @@ const Experiences = ({ isDarkMode, experiences: experienceData = [], intro }) =>
                     )}
 
                     {isCenter && link && (
-                      <div className="mt-4">
+                      <div className="mt-4 flex justify-end">
                         <a
                           href={link}
-                          className="inline-flex items-center gap-2 text-xs sm:text-sm text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors duration-300 font-medium"
+                          className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium px-4 py-1.5 rounded-full border border-gray-300 dark:border-white/30 text-gray-700 dark:text-white hover:bg-black hover:text-white hover:border-black dark:hover:bg-white dark:hover:text-black transition-all duration-300"
                         >
                           Read More
                           <svg
