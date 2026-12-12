@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import Image from "next/image";
+import { lockScroll } from "./scrollLock";
 
 const Chip = ({ children }) => (
   <span className="px-2.5 py-0.5 text-xs rounded-full bg-lightHover text-gray-700 dark:bg-darkHover/40 dark:text-gray-100">
@@ -20,8 +21,7 @@ const Experience_Detail_Modal = ({ isOpen, experience, onClose }) => {
   useEffect(() => {
     if (!isOpen) return;
     const previousFocus = document.activeElement;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const unlock = lockScroll();
     closeRef.current?.focus();
 
     const onKey = (e) => {
@@ -31,7 +31,7 @@ const Experience_Detail_Modal = ({ isOpen, experience, onClose }) => {
 
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previousOverflow;
+      unlock();
       previousFocus?.focus?.();
     };
   }, [isOpen, onClose]);

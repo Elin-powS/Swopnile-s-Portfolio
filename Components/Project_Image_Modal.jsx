@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { lockScroll } from "./scrollLock";
 
 /**
  * Project_Image_Modal
@@ -35,10 +36,7 @@ const Project_Image_Modal = ({ images, startIndex = 0, onClose }) => {
   }, [goNext, goPrev, onClose]);
 
   /* ── Lock body scroll ── */
-  useEffect(() => {
-    document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = ""; };
-  }, []);
+  useEffect(() => lockScroll(), []);
 
   /* ── Mouse / touch drag to change image ── */
   const SWIPE_DISTANCE = 80;

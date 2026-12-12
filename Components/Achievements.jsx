@@ -18,15 +18,11 @@ const Achievements = ({ isDarkMode, achievements: achievementsData = [], intro }
     e.preventDefault();
     setSelectedAchievement(achievement);
     setIsModalOpen(true);
-    // Prevent body scroll when modal is open
-    document.body.style.overflow = 'hidden';
   };
 
   const closeModal = () => {
     setIsModalOpen(false);
     setSelectedAchievement(null);
-    // Restore body scroll
-    document.body.style.overflow = 'unset';
   };
 
   return (
