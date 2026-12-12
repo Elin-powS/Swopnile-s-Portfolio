@@ -73,7 +73,7 @@ export default function HomeClient({ content }) {
   const intro = content.sectionText || {};
 
   return (
-    <>
+    <main>
       <Navbar isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
       <Header isDarkMode={isDarkMode} header={content.header} />
       <About
@@ -106,6 +106,6 @@ export default function HomeClient({ content }) {
       />
       <Contact isDarkMode={isDarkMode} />
       <Footer isDarkMode={isDarkMode} footer={content.footer} />
-    </>
+    </main>
   );
 }
