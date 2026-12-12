@@ -8,7 +8,10 @@ import "swiper/css/pagination";
 import "swiper/css/free-mode";
 import { icons } from "@/ui/icons";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import Pop_Up from "./Pop_Up";
+
+const PdfPreview = dynamic(() => import("./PdfPreview"), { ssr: false });
 
 const Achievements = ({ isDarkMode, achievements: achievementsData = [], intro }) => {
   const [selectedAchievement, setSelectedAchievement] = useState(null);
@@ -93,10 +96,10 @@ const Achievements = ({ isDarkMode, achievements: achievementsData = [], intro }
             className="w-full max-w-full gap-4"
           >
             {achievementsData.map((item) => (
-              <SwiperSlide key={item.title}>
+              <SwiperSlide key={item.title} className="!h-auto">
                 <div
                   onClick={(e) => openModal(item, e)}
-                  className="flex cursor-pointer"
+                  className="flex h-full cursor-pointer"
                 >
                   <motion.div
                     whileHover={{ scale: 1.05 }}
@@ -116,30 +119,20 @@ const Achievements = ({ isDarkMode, achievements: achievementsData = [], intro }
                           className="text-lightHover dark:text-darkHover w-[32px] h-[32px]"
                         />
                       )}
-                      <h1 className="text-xl lg:text-2xl text-black dark:text-white">
+                      <h1 className="text-xl lg:text-2xl text-black dark:text-white line-clamp-2">
                         {item.title}
                       </h1>
-                      <p className="lg:text-[15px] text-black dark:text-white">
+                      <p className="lg:text-[15px] text-black dark:text-white line-clamp-3">
                         {item.description}
                       </p>
                     </div>
 
                     <div
-                      className="cursor-pointer relative"
-                      style={{ width: "100%", height: "250px", overflow: "hidden" }}
+                      className="cursor-pointer relative mt-auto mb-6 h-[220px] w-full overflow-hidden rounded-md bg-white flex items-center justify-center"
                     >
-                      <iframe
-                        src={`${item.backgroundImage}#toolbar=0&navpanes=0&view=FitH`}
-                        width="100%"
-                        height="100%"
-                        style={{ 
-                          border: "none", 
-                          pointerEvents: "none",
-                          transform: "scale(1)",
-                          transformOrigin: "top left"
-                        }}
-                        scrolling="no"
-                      />
+                      {item.backgroundImage && (
+                        <PdfPreview file={item.backgroundImage} className="w-full pointer-events-none" />
+                      )}
                       {/* Overlay to prevent interaction */}
                       <div 
                         className="absolute inset-0 bg-transparent cursor-pointer"

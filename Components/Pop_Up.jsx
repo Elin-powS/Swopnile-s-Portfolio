@@ -1,10 +1,28 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "motion/react";
 import Image from "next/image";
 import useModalA11y from "./useModalA11y";
 
+const PdfPreview = dynamic(() => import("./PdfPreview"), { ssr: false });
+
+// Phones and tablets cannot show a PDF inside an <iframe>, so below the lg
+// breakpoint the certificate is drawn with pdf.js instead.
+function useWideScreen() {
+  const [wide, setWide] = useState(true);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setWide(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return wide;
+}
+
 const Pop_Up = ({ isOpen, selectedAchievement, isDarkMode, onClose }) => {
   useModalA11y(isOpen, onClose);
+  const wide = useWideScreen();
   return (
     <AnimatePresence>
       {isOpen && selectedAchievement && (
@@ -62,6 +80,13 @@ const Pop_Up = ({ isOpen, selectedAchievement, isDarkMode, onClose }) => {
             <div className="flex-1 overflow-hidden flex flex-col lg:flex-row">
               {/* PDF Viewer - Mobile first approach */}
               <div className="flex-1 p-3 sm:p-4 lg:p-6 flex flex-col">
+                {!wide ? (
+                  <PdfPreview
+                    file={selectedAchievement.backgroundImage}
+                    allPages
+                    className="w-full max-h-[50vh] overflow-y-auto rounded-lg border bg-white"
+                  />
+                ) : (
                 <div className="w-full flex-1 border rounded-lg overflow-hidden relative bg-gray-100 dark:bg-gray-700 min-h-[300px] lg:min-h-[550px]">
                   <iframe
                     src={`${selectedAchievement.backgroundImage}#toolbar=0&navpanes=0&view=FitH&zoom=page-width`}
@@ -91,6 +116,7 @@ const Pop_Up = ({ isOpen, selectedAchievement, isDarkMode, onClose }) => {
                     onDragStart={(e) => e.preventDefault()}
                   />
                 </div>
+                )}
               </div>
 
               {/* Additional Information - Mobile optimized */}

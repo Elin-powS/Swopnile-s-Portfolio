@@ -10,6 +10,16 @@ const Experiences = ({ isDarkMode, experiences: experienceData = [], intro }) =>
   const [selectedExperience, setSelectedExperience] = useState(null);
   const closeModal = useCallback(() => setSelectedExperience(null), []);
   const intervalRef = useRef(null);
+  // Phone layout for the carousel. Decided after mounting (not during render),
+  // so the server HTML and the first client render match on every screen size.
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   // Auto-swipe functionality
   useEffect(() => {
@@ -168,52 +178,50 @@ const Experiences = ({ isDarkMode, experiences: experienceData = [], intro }) =>
                   initial={{
                     x:
                       position *
-                      (typeof window !== "undefined" && window.innerWidth < 640
-                        ? 0
+                      (isMobile ? 0
                         : 280),
                     scale: isCenter
                       ? 1
-                      : typeof window !== "undefined" && window.innerWidth < 640
+                      : isMobile
                         ? 0
                         : 0.8,
                     opacity: isCenter
                       ? 1
-                      : typeof window !== "undefined" && window.innerWidth < 640
+                      : isMobile
                         ? 0
                         : 0.6,
                     rotateY:
-                      typeof window !== "undefined" && window.innerWidth < 640
+                      isMobile
                         ? 0
                         : position * 15,
                     translateZ: isCenter
                       ? 0
-                      : typeof window !== "undefined" && window.innerWidth < 640
+                      : isMobile
                         ? 0
                         : -50,
                   }}
                   animate={{
                     x:
                       position *
-                      (typeof window !== "undefined" && window.innerWidth < 640
-                        ? 0
+                      (isMobile ? 0
                         : 280),
                     scale: isCenter
                       ? 1
-                      : typeof window !== "undefined" && window.innerWidth < 640
+                      : isMobile
                         ? 0
                         : 0.8,
                     opacity: isCenter
                       ? 1
-                      : typeof window !== "undefined" && window.innerWidth < 640
+                      : isMobile
                         ? 0
                         : 0.6,
                     rotateY:
-                      typeof window !== "undefined" && window.innerWidth < 640
+                      isMobile
                         ? 0
                         : position * 15,
                     translateZ: isCenter
                       ? 0
-                      : typeof window !== "undefined" && window.innerWidth < 640
+                      : isMobile
                         ? 0
                         : -50,
                   }}
