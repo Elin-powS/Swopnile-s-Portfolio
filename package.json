@@ -6,10 +6,13 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "admin:hash": "node scripts/hash-password.mjs"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@tailwindcss/vite": "^4.0.14",
+    "@vercel/blob": "^2.9.0",
     "motion": "^12.5.0",
     "next": "15.2.8",
     "react": "^19.0.0",

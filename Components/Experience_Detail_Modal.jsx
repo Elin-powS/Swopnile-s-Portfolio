@@ -68,6 +68,7 @@ const Experience_Detail_Modal = ({ isOpen, experience, onClose }) => {
                       src={experience.icon}
                       alt={`${experience.title} logo`}
                       fill
+                      sizes="80px"
                       className="object-contain"
                     />
                   </div>

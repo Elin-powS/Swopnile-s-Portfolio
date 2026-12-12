@@ -26,11 +26,19 @@ const Pop_Up = ({ isOpen, selectedAchievement, isDarkMode, onClose }) => {
             {/* Header */}
             <div className="flex items-center justify-between p-4 sm:p-6 border-b dark:border-gray-700 flex-shrink-0">
               <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
-                <Image
-                  src={isDarkMode ? selectedAchievement.iconDark : selectedAchievement.icon}
-                  alt=""
-                  className="w-8 h-8 sm:w-10 sm:h-10 flex-shrink-0"
-                />
+                {(selectedAchievement.icon || selectedAchievement.iconDark) && (
+                  <Image
+                    src={
+                      isDarkMode
+                        ? selectedAchievement.iconDark || selectedAchievement.icon
+                        : selectedAchievement.icon || selectedAchievement.iconDark
+                    }
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="w-8 h-8 sm:w-10 sm:h-10 flex-shrink-0"
+                  />
+                )}
                 <div className="min-w-0 flex-1">
                   <h2 className="text-lg sm:text-2xl font-bold text-black dark:text-white font-Ovo truncate">
                     {selectedAchievement.title}

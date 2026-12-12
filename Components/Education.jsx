@@ -1,9 +1,8 @@
-import { educationData } from "@/assets/assets";
 import Image from "next/image";
 import React from "react";
 import { motion } from "motion/react";
 
-const Education = ({ isDarkMode }) => {
+const Education = ({ isDarkMode, education = [], intro }) => {
   return (
     <div className="mt-5 mb-10 min-lg:mt-30 min-lg:mb-35">
       <motion.div
@@ -37,11 +36,7 @@ const Education = ({ isDarkMode }) => {
           transition={{ duration: 0.5, delay: 0.7 }}
           className=" text-center max-w-2xl mx-auto mt-5 mb-12  font-Ovo"
         >
-          I completed my undergraduate degree in Computer Science and
-          Engineering from Khulna University of Engineering and Technology in
-          August 2025. During my studies, I gained strong knowledge in
-          programming, software development, problem-solving, as well as Machine
-          Learning (ML) and Artificial Intelligence (AI).
+          {intro}
         </motion.p>
         <motion.div
           initial={{ opacity: 0 }}
@@ -55,7 +50,7 @@ const Education = ({ isDarkMode }) => {
             transition={{ duration: 0.8, delay: 1 }}
             className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-full "
           >
-            {educationData.map(
+            {education.map(
               ({ icon, title, description, more_description }, index) => (
                 <motion.li
                   whileHover={{ scale: 1.05 }}
@@ -64,7 +59,7 @@ const Education = ({ isDarkMode }) => {
                              hover:-translate-y-1 duration-500 hover:shadow-black dark:border-white dark:hover:shadow-white dark:hover:bg-darkHover/50 "
                   key={index}
                 >
-                  <Image src={icon} alt={title} className="w-22 mt-1" />
+                  {icon && <Image src={icon} alt={title} width={88} height={88} className="w-22 h-auto mt-1" />}
                   <h3 className="my-4 font-semibold text-gray-700 dark:text-white">
                     {title}
                   </h3>

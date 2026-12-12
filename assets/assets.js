@@ -53,6 +53,7 @@ import sofof_tech_logo from "./SOFOF-TECH.png";
 import upskill_logo from "./Upskill-Consultancy.png";
 import ajentica_logo from "./Ajentica.png";
 import markopolo_logo from "./Markopolo.jpg";
+import magpie_logo from "./Magpie.png";
 
 // ────────────────────────────────────────────────────────────────────────────────────
 //  Images and icons can be added here in the same format as above.
@@ -114,10 +115,122 @@ export const assets = {
   upskill_logo,
   ajentica_logo,
   markopolo_logo,
+  magpie_logo,
 };
 
 // ────────────────────────────────────────────────────────────────────────────────────
-//  All Project Information can be added here in the same format as above.
+//  Company Projects (work done at employers). Shown first in the Projects section.
+//  Fields: title, company, period, description, category, tech[], logo (static import),
+//  optional images[] (public/ paths), optional link + linkLabel (button text, default "GitHub"), optional demo.
+//  Without images, the card shows the company logo instead of a slider.
+// ────────────────────────────────────────────────────────────────────────────────────
+
+export const companyProjectsData = [
+  {
+    title: "Magpie: Voice Notes for Asia",
+    company: "Markopolo AI",
+    period: "2026",
+    description:
+      "Built Magpie, an omnilingual AI note taker for Android that turns voice recordings into readable notes. Designed first for Asian languages (Bangla, Urdu, Hindi) plus English and code-switching, it shows live captions while recording and produces speaker-identified transcripts, automated meeting minutes, conversation insights (talk time, decisions, action items), a dynamic sentiment curve, and shareable PDF reports.",
+    category: "Mobile / AI",
+    tech: [
+      "Android",
+      "Speech-to-Text",
+      "Speaker Diarization",
+      "LLM Summarization",
+      "Sentiment Analysis",
+      "Multilingual (Bangla, Urdu, Hindi, English)",
+      "Cloud Sync",
+    ],
+    logo: "/content/Magpie.png",
+    bgImage: "/Magpie/01_Magpie_Home.png",
+    images: [
+      "/Magpie/01_Magpie_Home.png",
+      "/Magpie/02_Meeting_Minutes.png",
+      "/Magpie/03_Conversation_Intelligence.png",
+      "/Magpie/04_Speaker_Transcripts.png",
+      "/Magpie/05_Meeting_Intelligence.png",
+      "/Magpie/06_Sentiment_Analysis.png",
+      "/Magpie/07_Share_Export.png",
+    ],
+    demo: "/Magpie/Magpie_Demo.mp4",
+    link: "https://play.google.com/store/apps/details?id=ai.markopolo.magpie&hl=en",
+    linkLabel: "Google Play",
+  },
+  {
+    title: "Forward Deployed AI Solutions",
+    company: "Markopolo AI",
+    period: "October 2026 – Present",
+    description:
+      "Developing and deploying production-ready AI solutions for real-world customer use cases: building AI/ML applications, integrating models and AI agents with existing customer systems, building customized workflows, and debugging deployment issues alongside customer and engineering teams.",
+    category: "AI / ML",
+    tech: ["AI Agents", "LLMs", "System Integration", "Custom Workflows", "Deployment"],
+    logo: "/content/Markopolo.jpg",
+  },
+  {
+    title: "E-commerce User Activity Tracking SDK",
+    company: "SOFOF TECH",
+    period: "May 2025 – August 2026",
+    description:
+      "A lightweight JavaScript SDK embedded into e-commerce sites to capture the full customer journey (product views, clicks, searches, cart updates, checkout, purchases and custom events) with minimal changes to the host app. It became the data foundation for segmentation, campaigns and user scoring.",
+    category: "Data / SDK",
+    tech: ["JavaScript", "Event Tracking", "REST APIs"],
+    logo: "/content/SOFOF-TECH.png",
+  },
+  {
+    title: "E-commerce Email Marketing Automation",
+    company: "SOFOF TECH",
+    period: "May 2025 – August 2026",
+    description:
+      "Behavior-driven email workflows across the customer lifecycle: abandoned cart and checkout recovery, targeted promotions and re-engagement of inactive customers, with logic deciding who gets which message, when, and why.",
+    category: "Automation",
+    tech: ["Node.js", "Automation Workflows", "Email"],
+    logo: "/content/SOFOF-TECH.png",
+  },
+  {
+    title: "Audience Segmentation & Behavioral Scoring",
+    company: "SOFOF TECH",
+    period: "May 2025 – August 2026",
+    description:
+      "Dynamic, campaign-specific audience filtering built on user activity, plus a schema-based MongoDB user model that turns raw events into numerical engagement and behavior scores other services can consume quickly.",
+    category: "Data",
+    tech: ["MongoDB", "Schema Design", "Segmentation", "Scoring"],
+    logo: "/content/SOFOF-TECH.png",
+  },
+  {
+    title: "Voice-Based Promotional Automation",
+    company: "SOFOF TECH",
+    period: "May 2025 – August 2026",
+    description:
+      "An AI voice agent for promotional outbound calls that holds real conversations instead of playing pre-recorded messages. Built the core agent behavior and conversational flow with ElevenLabs voice generation and Twilio telephony.",
+    category: "Conversational AI",
+    tech: ["ElevenLabs", "Twilio", "Conversational AI"],
+    logo: "/content/SOFOF-TECH.png",
+  },
+  {
+    title: "AI-Powered Hajj Monitoring & Safety System",
+    company: "Transforms AI",
+    period: "April 2025 – September 2025",
+    description:
+      "Multi-module CCTV analytics system. I built five modules: security guard detection, buffet and hygiene violation detection with YOLO and Vision-Language Models, low-data cleaner identification, abandoned object detection with automated alerts, and pilgrim headcount.",
+    category: "Computer Vision",
+    tech: ["YOLO", "Vision-Language Models", "OpenCV", "Video Analytics"],
+    logo: "/content/TransformsAI.png",
+  },
+  {
+    title: "AI-Powered Car Showroom Intelligence System",
+    company: "Transforms AI",
+    period: "April 2025 – September 2025",
+    description:
+      "Turns showroom CCTV into measurable insights: customer-employee interaction tracking over time, gender detection tuned to the customer population, and customer-vehicle engagement scoring from duration and proximity signals.",
+    category: "Computer Vision",
+    tech: ["Person Detection", "Interaction Analysis", "Video Tracking", "Scoring"],
+    logo: "/content/TransformsAI.png",
+  },
+];
+
+// ────────────────────────────────────────────────────────────────────────────────────
+//  Personal Projects. Add entries in the same format as below.
 // ────────────────────────────────────────────────────────────────────────────────────
 
 export const workData = [
@@ -325,25 +438,25 @@ export const workData = [
 // ────────────────────────────────────────────────────────────────────────────────────
 export const experienceData = [
   {
-    icon: assets.markopolo_logo,
+    icon: "/content/Markopolo.jpg",
     title: "Markopolo AI",
-    description: "Software Engineer I (Forward Deployment).\nOctober 2026 – Present",
+    description: "Forward Deployed Engineer.\nOctober 2026 – Present",
     link: "",
     detail: {
-      role: "Software Engineer I – Forward Deployment",
+      role: "Forward Deployed Engineer",
       period: "October 2026 – Present",
       location: "Dhaka, Bangladesh (HQ)",
       summary:
-        "Full-time Software Engineer on the Forward Deployment team at Markopolo AI, working from the company headquarters in Dhaka.",
+        "Full-time Forward Deployed Engineer at Markopolo AI, working from the company headquarters in Dhaka.",
       projects: [],
       timeline: [
-        { date: "October 2026", title: "Joined Markopolo AI", detail: "Started as Software Engineer I – Forward Deployment." },
+        { date: "October 2026", title: "Joined Markopolo AI", detail: "Started as Forward Deployed Engineer." },
       ],
       techStack: [],
     },
   },
   {
-    icon: assets.ajentica_logo,
+    icon: "/content/Ajentica.png",
     title: "Ajentica",
     description: "Software Engineer I (L2).\nSeptember 2026",
     link: "",
@@ -385,7 +498,7 @@ export const experienceData = [
     },
   },
   {
-    icon: assets.sofof_tech_logo,
+    icon: "/content/SOFOF-TECH.png",
     title: "SOFOF TECH",
     description: "AI Engineer.\nMay 2025 – August 2026",
     link: "",
@@ -467,7 +580,7 @@ export const experienceData = [
     },
   },
   {
-    icon: assets.upskill_logo,
+    icon: "/content/Upskill-Consultancy.png",
     title: "Upskill Consultancy",
     description:
       "Lead Teacher - Prompt Engineering and AI Automation with no code tools(n8n).\nFebruary 2026 – Present",
@@ -509,7 +622,7 @@ export const experienceData = [
     },
   },
   {
-    icon: assets.transformsAI_logo,
+    icon: "/content/TransformsAI.png",
     title: "Transforms AI",
     description:
       "Junior AI/ML Engineer - Computer Vision.\nApril 2025 – September 2025",
@@ -554,7 +667,7 @@ export const experienceData = [
     },
   },
   {
-    icon: assets.ostad_logo,
+    icon: "/content/Ostad.png",
     title: "Ostad",
     description:
       "Teaching Assistant - AI Agent Development with No Code Tool for Non-Coders.\n August 2025 – April 2026",
@@ -585,14 +698,14 @@ export const experienceData = [
     },
   },
   {
-    icon: assets.cognifyz_logo,
+    icon: "/content/Cognifyz.png",
     title: "Cognifyz Technologies",
     description:
       "AI/ML Intern. Worked on various ML assignments, with a focus on AI and data processing.\nFeb 2025 – April 2025",
     link: "",
   },
   {
-    icon: assets.kuet_icon,
+    icon: "/content/KUET.png",
     title: "Class Representative",
     description:
       "Served as the Class Representative during my first and final years of academic life. \n2020-2021 and 2024-2025",
@@ -635,7 +748,7 @@ export const experienceData = [
     },
   },
   {
-    icon: assets.bitfest_logo,
+    icon: "/content/Bitfest.png",
     title: "Senior Executive Member, Bitfest 2025",
     description:
       "Played a key role as a Senior Executive Member in KUET CSE’s largest event, Bitfest 2025.",
@@ -682,19 +795,19 @@ export const experienceData = [
 // ────────────────────────────────────────────────────────────────────────────────────
 export const educationData = [
   {
-    icon: assets.kuet_icon,
+    icon: "/content/KUET.png",
     title: "Khulna University of Engineering & Technology",
     description: "BSc in Computer Science and Engineering",
     more_description: " 2020 to 2025 ",
   },
   {
-    icon: assets.kngc_icon,
+    icon: "/content/Kabi-Nazrul-Government-College.png",
     title: "Kabi Nazrul Government College",
     description: "HSC-Science",
     more_description: "2017 to 2019",
   },
   {
-    icon: assets.jisc_icon,
+    icon: "/content/Jatrabari-Ideal-School-and-College.png",
     title: "Jatrabari Ideal school and college",
     description: "SSC-Science",
     more_description: "2015 to 2017",
@@ -707,27 +820,27 @@ export const educationData = [
 
 export const infoList = [
   {
-    icon: assets.edu_icon,
-    iconDark: assets.edu_icon_dark,
+    icon: "/content/edu-icon.png",
+    iconDark: "/content/edu-icon-dark.png",
     title: "Education",
     description: "BSc in Computer Science and Engineering. ",
     more_description: " Khulna University of Engineering and Technology. ",
   },
   {
-    icon: assets.code_icon,
-    iconDark: assets.code_icon_dark,
+    icon: "/content/code-icon.png",
+    iconDark: "/content/code-icon-dark.png",
     title: "Languages and Tools",
     description: "C, C++, Python, Java, HTML, CSS, JavaScript",
     more_description:
       "TensorFlow, PyTorch, Scikit-learn, Pandas, NumPy, Matplotlib, LangChain, LangGraph, Trigger.dev, Android Studio, React.js, Next.js, Laravel, Bootstrap, Tailwind CSS, PHP, Xcode, MySQL, Firebase, Oracle, PL/SQL, Git",
   },
   {
-    icon: assets.project_icon,
-    iconDark: assets.project_icon_dark,
-    title: "Software Engineer I (Forward Deployment) at Markopolo AI",
+    icon: "/content/project-icon.png",
+    iconDark: "/content/project-icon-dark.png",
+    title: "Forward Deployed Engineer at Markopolo AI",
     description: "Current Role",
     more_description:
-      "As a Software Engineer I (Forward Deployment) at Markopolo AI, I develop and deploy production-ready AI solutions for real-world customer use cases. My responsibilities include building AI/ML applications, integrating models and AI agents with existing systems, developing customized workflows, debugging deployment issues, and working closely with customers and engineering teams to deliver reliable AI solutions.",
+      "As a Forward Deployed Engineer at Markopolo AI, I develop and deploy production-ready AI solutions for real-world customer use cases. My responsibilities include building AI/ML applications, integrating models and AI agents with existing systems, developing customized workflows, debugging deployment issues, and working closely with customers and engineering teams to deliver reliable AI solutions.",
   },
 ];
 
@@ -737,8 +850,8 @@ export const infoList = [
 
 export const achievementsData = [
   {
-    icon: assets.edu_icon,
-    iconDark: assets.edu_icon_dark,
+    icon: "/content/edu-icon.png",
+    iconDark: "/content/edu-icon-dark.png",
     backgroundImage: "/1701_AuthorCertificate.pdf",
     title: "ICCIT 2025 Presenter & Author",
     description:
@@ -749,8 +862,8 @@ export const achievementsData = [
       "Acquired advanced knowledge in Bayesian trans-dimensional sampling, model uncertainty handling, and neural network architecture optimization.",
   },
   {
-    icon: assets.edu_icon,
-    iconDark: assets.edu_icon_dark,
+    icon: "/content/edu-icon.png",
+    iconDark: "/content/edu-icon-dark.png",
     backgroundImage: "/Python-Certificate-1.pdf",
     title: "Programming for Everybody",
     description: "Getting Started with Python. Learn the basics about Python.",
@@ -760,8 +873,8 @@ export const achievementsData = [
       "Acquired foundational knowledge in Python programming, covering basic operations, variables, loops, and functions.",
   },
   {
-    icon: assets.edu_icon,
-    iconDark: assets.edu_icon_dark,
+    icon: "/content/edu-icon.png",
+    iconDark: "/content/edu-icon-dark.png",
     backgroundImage: "/Python-Certificate-2.pdf",
     title: "Python Data Structures",
     description: "Completed Python Data Structures course on Coursera.",
@@ -771,8 +884,8 @@ export const achievementsData = [
       "Learned about essential data structures such as lists, tuples, dictionaries, and sets. Gained proficiency in handling and processing data efficiently.",
   },
   {
-    icon: assets.edu_icon,
-    iconDark: assets.edu_icon_dark,
+    icon: "/content/edu-icon.png",
+    iconDark: "/content/edu-icon-dark.png",
     backgroundImage: "/CR_Certificate.pdf",
     title: "Class Representative for Department",
     description:
@@ -783,8 +896,8 @@ export const achievementsData = [
       "Developed strong leadership, communication, and time management skills. Enhanced my ability to manage tasks and communicate effectively in an academic setting.",
   },
   {
-    icon: assets.edu_icon,
-    iconDark: assets.edu_icon_dark,
+    icon: "/content/edu-icon.png",
+    iconDark: "/content/edu-icon-dark.png",
     backgroundImage: "/Bitfest_Certificate.pdf",
     title: "Senior Executive Member, Bitfest 2025",
     description:
@@ -795,8 +908,8 @@ export const achievementsData = [
       "Gained experience in event management, teamwork, and strategic planning. Enhanced my organizational skills and problem-solving ability through hands-on participation in a high-scale event.",
   },
   {
-    icon: assets.edu_icon,
-    iconDark: assets.edu_icon_dark,
+    icon: "/content/edu-icon.png",
+    iconDark: "/content/edu-icon-dark.png",
     backgroundImage: "/DataHead.pdf",
     title: "Certificate - Team DataHead (4th Place)",
     description: "Awarded for teamwork in Synergy 2024 Datathon.",
@@ -806,8 +919,8 @@ export const achievementsData = [
       "Learned key data engineering and data analysis techniques. Developed an understanding of real-world data challenges and the importance of teamwork and strategic thinking in problem-solving.",
   },
   {
-    icon: assets.edu_icon,
-    iconDark: assets.edu_icon_dark,
+    icon: "/content/edu-icon.png",
+    iconDark: "/content/edu-icon-dark.png",
     backgroundImage: "/Intern.pdf",
     title: "Cognifyz Technologies Internship Offer",
     description: "Machine Learning internship offer at Cognifyz Technologies.",
@@ -823,6 +936,28 @@ export const achievementsData = [
 // ────────────────────────────────────────────────────────────────────────────────────
 
 export const publicationsData = [
+  {
+    title:
+      "Livelock in the Agent Harness: Delegation-Induced Liveness Failure in LLM Systems",
+    publisher:
+      "8th IEEE International Conference on Trust, Privacy and Security in Intelligent Systems and Applications (IEEE TPS 2026) · arXiv:2612.09306",
+    issueDate: "2026",
+    volume: null,
+    pages: null,
+    doi: "https://arxiv.org/abs/2612.09306",
+    abstract:
+      "Agent harnesses increasingly decide when an agent is done using completion checks that rely on delegated external channels. This paper shows that an adversary controlling a single schema-valid endpoint can keep that check from ever passing, trapping the agent in a verification loop until its budget runs out (delegation-induced livelock), without model access or prompt injection. We formalize Adversarial-Induced Liveness Degradation (AILD) and, across five open-source LLMs, two delegation channels (URL tools and RAG) and four operational regimes, show adversarial delegation raises pooled liveness failure from 4.60% to 41.79%. We propose Delegation-based Moving Target Defense (D-MTD), which reduces AILD to 0.0% on the URL channel under enforced regimes, where a simple budget cap is ineffective.",
+    tags: [
+      "Agentic AI",
+      "LLM Security",
+      "Liveness",
+      "Livelock",
+      "AILD",
+      "Moving Target Defense",
+      "RAG",
+    ],
+    status: "Accepted",
+  },
   {
     title:
       "Reversible Jump MCMC for Neural Network Selection: A Comparative Study Against Information Criteria",
@@ -852,14 +987,67 @@ export const publicationsData = [
 // ────────────────────────────────────────────────────────────────────────────────────
 
 export const toolsData = [
-  assets.vscode,
-  assets.firebase,
-  assets.android_icon,
-  assets.pytorch_icon,
-  assets.tensorflow_icon,
-  assets.jupyter_notebook_icon,
-  assets.figma,
-  assets.git,
-  assets.cvat,
-  assets.mongodb,
+  { name: "VS Code", icon: "/content/vscode.png" },
+  { name: "Firebase", icon: "/content/firebase.png" },
+  { name: "Android Studio", icon: "/content/android-studio-icon.png" },
+  { name: "PyTorch", icon: "/content/pytorch-icon.png" },
+  { name: "TensorFlow", icon: "/content/tensorflow-icon.png" },
+  { name: "Jupyter Notebook", icon: "/content/jupyter-notebook-icon.png" },
+  { name: "Figma", icon: "/content/figma.png" },
+  { name: "Git", icon: "/content/git.png" },
+  { name: "CVAT", icon: "/content/CVAT.png" },
+  { name: "MongoDB", icon: "/content/mongodb.png" },
 ];
+
+// ────────────────────────────────────────────────────────────────────────────────────
+//  Header (#home), About text, section intros and footer.
+//  These are the defaults; once a database is connected, /admin edits override them.
+// ────────────────────────────────────────────────────────────────────────────────────
+
+export const headerData = {
+  name: "Aciful Islam Khan",
+  title: "Forward Deployed Engineer at Markopolo AI",
+  intro:
+    "Passionate about Artificial Intelligence, Machine Learning, and AI Automation, I am dedicated to building innovative and intelligent solutions that solve real-world problems. My interests include machine learning model development, AI agents, workflow automation, data scraping, and intelligent system design. By working with modern AI technologies and automation tools, I aim to create scalable, efficient, and impactful systems that enhance productivity, improve user experiences, and drive technological innovation.",
+  profileImage: "/content/profile-img.png",
+  resumeUrl: "/CV_Aciful_Islam_Khan.pdf",
+};
+
+export const aboutData = {
+  image: "/content/user-image.png",
+  paragraphs: [
+    "I completed my undergraduate studies in Computer Science and Engineering at Khulna University of Engineering and Technology (KUET) in August 2025. I currently work full-time as a Forward Deployed Engineer at Markopolo AI in Dhaka, where I work on building and deploying AI-driven software solutions for real-world business and customer-facing applications. My work involves developing machine learning and AI systems, AI-powered automation workflows, data-driven solutions, and intelligent software components, while working closely with real-world requirements to turn AI capabilities into practical and deployable products. I also work with data processing, automation pipelines, AI integrations, and reliable software systems built around modern AI technologies.",
+    "Alongside my professional work, I am actively involved in AI education and training. I currently work as a Lead Instructor at UpSkill Consultancy, where I conduct two professional courses for learners in the United States: AI Automation & Prompt Engineering and AI Engineering. My teaching focuses on practical, project-based learning, helping students understand and implement AI technologies beyond theoretical concepts. I guide learners through topics including machine learning, deep learning, LLM-based applications, AI automation, AI agents, APIs, RAG, vector databases, workflow automation, and practical AI engineering. I also support learners in developing real-world AI projects and integrating modern AI technologies into software and business workflows.",
+    "Previously, I worked as a Software Engineer I (L2) at Ajentica, where I gained experience in software engineering and product development. Before that, I worked as an AI Engineer at SOFOF TECH, where I developed e-commerce AI and automation systems, including user activity tracking, behavioral scoring, audience segmentation, marketing automation, and voice-based customer engagement systems. I also worked as an AI/ML Engineer specializing in Computer Vision at Transforms AI, where I developed computer vision solutions for Hajj monitoring and car showroom intelligence, including object detection, CCTV analytics, VLM-based monitoring, person identification, interaction analysis, and automated scoring systems. Earlier, I worked as a Teaching Assistant at Ostad, supporting 14+ batches across AI Engineering, Machine Learning, AI Automation, and AI Automation for Non-Coders.",
+    "My expertise spans Machine Learning, Deep Learning, Computer Vision, LLM-based applications, AI agents, AI automation, and data-driven software systems. Currently, I am exploring AI-DLC (AI-Driven Development Life Cycle) and Spec-Driven Development, with a particular interest in how AI can be integrated throughout the software development process to make engineering workflows faster, more systematic, reliable, and scalable.",
+    "Outside of work, I enjoy football and cricket, along with music and playing the guitar. These interests help me stay creative, balanced, and motivated.",
+  ],
+};
+
+export const sectionText = {
+  education:
+    "I completed my undergraduate degree in Computer Science and Engineering from Khulna University of Engineering and Technology in August 2025. During my studies, I gained strong knowledge in programming, software development, problem-solving, as well as Machine Learning (ML) and Artificial Intelligence (AI).",
+  projects:
+    "Check out my latest projects, including Machine learning models, AI Automation, AI systems, RAG, web applications, mobile apps, and more. These projects demonstrate my versatility and commitment to building impactful solutions across multiple platforms.",
+  publications:
+    "Peer-reviewed papers, conference proceedings, and preprints spanning Computer Vision, Machine Learning, Artificial Intelligence, Data Science, and Large Language Models (LLMs) — demonstrating my commitment to advancing knowledge through rigorous research and innovation.",
+  achievements:
+    "Here, I present my certificates for extra-curricular activities and online courses that have helped enhance my skills and knowledge in various fields.",
+  experiences:
+    "I build AI-driven software across automation, computer vision and applied AI. I currently work as a Forward Deployed Engineer at Markopolo AI. Before that I was an AI Engineer at SOFOF TECH (e-commerce automation and voice agents) and a Junior AI/ML Engineer at Transforms AI (computer vision). I also teach: Lead Instructor at UpSkill Consultancy and former Teaching Assistant at Ostad. Click a card to see the projects and timeline behind each role.",
+};
+
+export const footerData = {
+  email: "sopnil493@gmail.com",
+  displayName: "Aciful Islam Khan",
+  facebookUrl: "https://www.facebook.com/acifulislamkhan.swopnile/",
+  instagramUrl: "https://www.instagram.com/swopnile_khan/",
+  copyright: "© 2026 Aciful Islam Khan. All rights reserved.",
+  links: [
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/aciful-islam-khan/" },
+    { label: "GitHub", url: "https://github.com/Elin-powS" },
+    { label: "LeetCode", url: "https://leetcode.com/u/Elin_powS/" },
+    { label: "Codeforces", url: "https://codeforces.com/profile/elin_pows/" },
+    { label: "Kaggle", url: "https://www.kaggle.com/acifulsopnil" },
+  ],
+};

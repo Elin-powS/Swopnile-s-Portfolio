@@ -1,4 +1,4 @@
-import { assets, publicationsData } from "@/assets/assets";
+import { assets } from "@/assets/assets";
 import Image from "next/image";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
@@ -7,11 +7,13 @@ const INITIAL_SHOW = 3;
 
 /**
  * Status badge colors
- * status: "Published" | "Under Review" | "Preprint"
+ * status: "Published" | "Accepted" | "Under Review" | "Preprint"
  */
 const STATUS_STYLES = {
   Published:
     "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400",
+  Accepted:
+    "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400",
   "Under Review":
     "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400",
   Preprint: "bg-gray-100 text-gray-600 dark:bg-white/10 dark:text-gray-400",
@@ -149,7 +151,7 @@ const PublicationCard = ({ pub, index }) => {
   );
 };
 
-const Publications = ({ isDarkMode }) => {
+const Publications = ({ isDarkMode, publications: publicationsData = [], intro }) => {
   const [showAll, setShowAll] = useState(false);
   const visiblePubs = showAll
     ? publicationsData
@@ -188,10 +190,7 @@ const Publications = ({ isDarkMode }) => {
         transition={{ duration: 0.5, delay: 0.7 }}
         className="text-center max-w-2xl mx-auto mt-5 mb-10 font-Ovo"
       >
-        Peer-reviewed papers, conference proceedings, and preprints spanning
-        Computer Vision, Machine Learning, Artificial Intelligence, Data
-        Science, and Large Language Models (LLMs) — demonstrating my commitment
-        to advancing knowledge through rigorous research and innovation.
+        {intro}
       </motion.p>
 
       {/* ── Cards — appear as one block after top section ── */}

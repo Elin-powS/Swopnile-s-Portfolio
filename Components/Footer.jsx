@@ -2,7 +2,7 @@ import { assets } from "@/assets/assets";
 import Image from "next/image";
 import React from "react";
 
-const Footer = ({ isDarkMode }) => {
+const Footer = ({ isDarkMode, footer = {} }) => {
   return (
     <div className="mt-20">
       <div className="text-center">
@@ -13,11 +13,12 @@ const Footer = ({ isDarkMode }) => {
             alt=""
             className="w-6 "
           />
-          sopnil493@gmail.com
+          {footer.email}
         </div>
         <a
           target="_blank"
-          href="https://www.facebook.com/acifulislamkhan.swopnile/"
+          href={footer.facebookUrl}
+          rel="noopener noreferrer"
           className="w-max flex items-center gap-2 mx-auto"
         >
           <Image
@@ -25,11 +26,12 @@ const Footer = ({ isDarkMode }) => {
             alt=""
             className="w-8"
           />
-          Aciful Islam Khan
+          {footer.displayName}
         </a>
         <a
           target="_blank"
-          href="https://www.instagram.com/swopnile_khan/"
+          href={footer.instagramUrl}
+          rel="noopener noreferrer"
           className="w-max flex items-center gap-2 mx-auto"
         >
           <Image
@@ -37,41 +39,20 @@ const Footer = ({ isDarkMode }) => {
             alt=""
             className="w-6 dark:w-13"
           />
-          Aciful Islam Khan
+          {footer.displayName}
         </a>
       </div>
 
       <div className="text-center sm:flex items-center justify-between border-t border-gray-400 mx-[10%] mt-12 py-6">
-        <p>© 2026 Aciful Islam Khan. All rights reserved.</p>
+        <p>{footer.copyright}</p>
         <ul className="md:flex items-center gap-10 justify-center mt-4 sm:mt-0">
-          <li>
-            <a
-              target="_blank"
-              href="https://www.linkedin.com/in/aciful-islam-khan/"
-            >
-              LinkedIn
-            </a>
-          </li>
-          <li>
-            <a target="_blank" href="https://github.com/Elin-powS">
-              GitHub
-            </a>
-          </li>
-          <li>
-            <a target="_blank" href="https://leetcode.com/u/Elin_powS/">
-              LeetCode
-            </a>
-          </li>
-          <li>
-            <a target="_blank" href="https://codeforces.com/profile/elin_pows/">
-              Codeforces
-            </a>
-          </li>
-          <li>
-            <a target="_blank" href="https://www.kaggle.com/acifulsopnil">
-              Kaggle
-            </a>
-          </li>
+          {(footer.links || []).map((l, i) => (
+            <li key={i}>
+              <a target="_blank" rel="noopener noreferrer" href={l.url}>
+                {l.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
     </div>

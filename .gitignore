@@ -44,3 +44,8 @@ next-env.d.ts
 /specs/
 /CLAUDE.md
 /Ref/
+
+# Admin panel: local-only content and uploads (used when no database/Blob is configured)
+/data/
+/public/uploads/
+/.next-verify/

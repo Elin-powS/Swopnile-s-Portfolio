@@ -1,4 +1,4 @@
-import { assets, workData } from "@/assets/assets";
+import { assets } from "@/assets/assets";
 import Image from "next/image";
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
@@ -13,7 +13,9 @@ const ProjectCard = ({ project, index }) => {
   const [showImageModal, setShowImageModal] = useState(false);
   const intervalRef = useRef(null);
 
-  const images = project.images || [project.bgImage];
+  const images =
+    project.images || (project.bgImage ? [project.bgImage] : []);
+  const href = project.link || project.github;
 
   const startSlider = () => {
     intervalRef.current = setInterval(() => {
@@ -33,7 +35,28 @@ const ProjectCard = ({ project, index }) => {
   return (
     <>
       <div className="group/card flex flex-col md:flex-row rounded-2xl overflow-hidden border border-gray-100 dark:border-white/10 bg-white dark:bg-white/5 hover:shadow-xl hover:scale-[1.02] transition-[transform,box-shadow] duration-500 origin-center">
+        {/* LEFT — Company logo when there are no screenshots */}
+        {images.length === 0 && (
+          <div className="relative w-full md:w-[45%] min-h-[220px] md:min-h-[280px] flex items-center justify-center bg-gray-50 dark:bg-gray-900 flex-shrink-0 p-10">
+            {project.logo && (
+              <Image
+                src={project.logo}
+                alt={`${project.company || project.title} logo`}
+                width={128}
+                height={128}
+                className="max-h-32 w-auto h-auto object-contain rounded-xl"
+              />
+            )}
+            {project.category && (
+              <span className="absolute top-3 left-3 z-10 text-[11px] font-medium px-2.5 py-1 rounded-full bg-black/60 text-white backdrop-blur-sm">
+                {project.category}
+              </span>
+            )}
+          </div>
+        )}
+
         {/* LEFT — Auto sliding images */}
+        {images.length > 0 && (
         <div
           className="relative w-full md:w-[45%] min-h-[260px] md:min-h-[280px] overflow-hidden bg-gray-100 dark:bg-gray-900 flex-shrink-0 cursor-pointer"
           onClick={() => setShowImageModal(true)}
@@ -87,6 +110,7 @@ const ProjectCard = ({ project, index }) => {
             </span>
           )}
         </div>
+        )}
 
         {/* RIGHT — Info */}
         <div className="flex flex-col justify-between p-6 flex-1 group-hover/card:bg-lightHover dark:group-hover/card:bg-darkHover/50">
@@ -94,6 +118,17 @@ const ProjectCard = ({ project, index }) => {
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
               {project.title}
             </h2>
+            {project.company && (
+              <p className="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">
+                {project.company}
+                {project.period && (
+                  <span className="text-gray-400 dark:text-gray-500">
+                    {" "}
+                    · {project.period}
+                  </span>
+                )}
+              </p>
+            )}
             <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
               {project.description ||
                 "A project built with modern tools and best practices."}
@@ -115,6 +150,7 @@ const ProjectCard = ({ project, index }) => {
           </div>
 
           {/* Actions */}
+          {(project.demo || href) && (
           <div className="flex items-center gap-3 mt-6">
             {project.demo && (
               <button
@@ -124,20 +160,23 @@ const ProjectCard = ({ project, index }) => {
                 <span>▶</span> Watch demo
               </button>
             )}
+            {href && (
             <a
-              href={project.link}
+              href={href}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="group flex items-center gap-1.5 text-sm font-medium px-5 py-2 rounded-full border border-gray-300 dark:border-white/30 text-gray-700 dark:text-white hover:bg-white dark:hover:bg-white hover:text-black dark:hover:text-black duration-300 hover:-translate-y-1 transition-all"
             >
-              GitHub
+              {project.linkLabel || "GitHub"}
               <Image
                 src={assets.right_arrow_bold}
                 alt=""
                 className="w-3 dark:invert transition-transform duration-300 group-hover:-rotate-45"
               />
             </a>
+            )}
           </div>
+          )}
         </div>
       </div>
 
@@ -161,9 +200,20 @@ const ProjectCard = ({ project, index }) => {
   );
 };
 
-const Projects = ({ isDarkMode }) => {
+const Projects = ({ isDarkMode, companyProjects = [], personalProjects = [], intro }) => {
+  const TABS = [
+    { key: "company", label: "Company Projects", data: companyProjects },
+    { key: "personal", label: "Personal Projects", data: personalProjects },
+  ];
+  const [activeTab, setActiveTab] = useState(TABS[0].key);
   const [showAll, setShowAll] = useState(false);
-  const visibleProjects = showAll ? workData : workData.slice(0, INITIAL_SHOW);
+  const projects = TABS.find((t) => t.key === activeTab).data;
+  const visibleProjects = showAll ? projects : projects.slice(0, INITIAL_SHOW);
+
+  const selectTab = (key) => {
+    setActiveTab(key);
+    setShowAll(false);
+  };
 
   return (
     <motion.div
@@ -194,13 +244,37 @@ const Projects = ({ isDarkMode }) => {
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         transition={{ duration: 0.5, delay: 0.7 }}
-        className="text-center max-w-2xl mx-auto mt-5 mb-10 font-Ovo"
+        className="text-center max-w-2xl mx-auto mt-5 mb-8 font-Ovo"
       >
-        Check out my latest projects, including Machine learning models, AI
-        Automation, AI systems, RAG, web applications, mobile apps, and more.
-        These projects demonstrate my versatility and commitment to building
-        impactful solutions across multiple platforms.
+        {intro}
       </motion.p>
+
+      {/* ── Company / Personal tabs ── */}
+      <div
+        role="tablist"
+        aria-label="Project type"
+        className="flex justify-center gap-2 mb-10"
+      >
+        {TABS.map((tab) => {
+          const selected = tab.key === activeTab;
+          return (
+            <button
+              key={tab.key}
+              role="tab"
+              aria-selected={selected}
+              onClick={() => selectTab(tab.key)}
+              className={`text-sm font-medium px-5 py-2 rounded-full border transition-all duration-300 cursor-pointer ${
+                selected
+                  ? "bg-black text-white border-black dark:bg-white dark:text-black dark:border-white"
+                  : "border-gray-300 text-gray-700 hover:bg-lightHover dark:border-white/30 dark:text-white dark:hover:bg-darkHover/50"
+              }`}
+            >
+              {tab.label}
+              <span className="ml-2 text-xs opacity-60">{tab.data.length}</span>
+            </button>
+          );
+        })}
+      </div>
 
       {/* ── Cards — appear as one block after top section ── */}
       <motion.div
@@ -211,13 +285,13 @@ const Projects = ({ isDarkMode }) => {
       >
         <AnimatePresence>
           {visibleProjects.map((project, index) => (
-            <ProjectCard key={project.link} project={project} index={index} />
+            <ProjectCard key={`${activeTab}-${project.title}`} project={project} index={index} />
           ))}
         </AnimatePresence>
       </motion.div>
 
       {/* ── See More / See Less button ── */}
-      {workData.length > INITIAL_SHOW && (
+      {projects.length > INITIAL_SHOW && (
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}

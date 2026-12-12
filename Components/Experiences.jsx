@@ -1,10 +1,10 @@
-import { assets, experienceData } from "@/assets/assets";
+
 import Image from "next/image";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { motion } from "motion/react";
 import Experience_Detail_Modal from "./Experience_Detail_Modal";
 
-const Experiences = ({ isDarkMode }) => {
+const Experiences = ({ isDarkMode, experiences: experienceData = [], intro }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [selectedExperience, setSelectedExperience] = useState(null);
@@ -93,13 +93,7 @@ const Experiences = ({ isDarkMode }) => {
         transition={{ duration: 0.5, delay: 0.7 }}
         className="text-center max-w-2xl mx-auto mt-4 mb-8 font-Ovo px-4"
       >
-        I build AI-driven software across automation, computer vision and
-        applied AI. I currently work as a Software Engineer (Forward
-        Deployment) at Markopolo AI. Before that I was an AI Engineer at SOFOF TECH (e-commerce automation and voice
-        agents) and a Junior AI/ML Engineer at Transforms AI (computer
-        vision). I also teach: Lead Instructor at UpSkill Consultancy and
-        former Teaching Assistant at Ostad. Click a card to see the projects and
-        timeline behind each role.
+        {intro}
       </motion.p>
 
       {/* 3D Carousel Container - Mobile Optimized */}
@@ -269,6 +263,7 @@ const Experiences = ({ isDarkMode }) => {
                             src={icon}
                             alt={title || "Experience icon"}
                             fill
+                            sizes="80px"
                             className="object-contain"
                           />
                         </div>

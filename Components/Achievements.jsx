@@ -6,11 +6,11 @@ import { FreeMode, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/free-mode";
-import { achievementsData, assets } from "@/assets/assets";
+import { assets } from "@/assets/assets";
 import Image from "next/image";
 import Pop_Up from "./Pop_Up";
 
-const Achievements = ({ isDarkMode }) => {
+const Achievements = ({ isDarkMode, achievements: achievementsData = [], intro }) => {
   const [selectedAchievement, setSelectedAchievement] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -61,9 +61,7 @@ const Achievements = ({ isDarkMode }) => {
           transition={{ duration: 0.5, delay: 0.7 }}
           className="text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo"
         >
-          Here, I present my certificates for extra-curricular activities and
-          online courses that have helped enhance my skills and knowledge in
-          various fields.
+          {intro}
         </motion.p>
 
         <motion.div
@@ -113,11 +111,15 @@ const Achievements = ({ isDarkMode }) => {
                     <div className="absolute bg-lightHover opacity-10 group-hover:opacity-50 dark:bg-darkHover"></div>
 
                     <div className="relative flex flex-col gap-3">
-                      <Image
-                        src={isDarkMode ? item.iconDark : item.icon}
-                        alt=""
-                        className="text-lightHover dark:text-darkHover w-[32px] h-[32px]"
-                      />
+                      {(item.icon || item.iconDark) && (
+                        <Image
+                          src={isDarkMode ? item.iconDark || item.icon : item.icon || item.iconDark}
+                          alt=""
+                          width={32}
+                          height={32}
+                          className="text-lightHover dark:text-darkHover w-[32px] h-[32px]"
+                        />
+                      )}
                       <h1 className="text-xl lg:text-2xl text-black dark:text-white">
                         {item.title}
                       </h1>
