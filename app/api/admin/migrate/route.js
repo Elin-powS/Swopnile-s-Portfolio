@@ -4,7 +4,7 @@ import { put } from "@vercel/blob";
 import { isAdminRequest } from "@/lib/auth";
 import { getContent, saveSection, storageMode, storedSectionKeys } from "@/lib/content/store";
 import { SECTION_KEYS, getSection, isValidSectionValue } from "@/lib/content/schema";
-import { collectLocalFiles, rewritePaths, isBlobUrl, contentTypeFor } from "@/lib/content/migrate";
+import { collectLocalFiles, rewritePaths, isBlobUrl, contentTypeFor, sitePath } from "@/lib/content/migrate";
 import { uploadMode } from "@/lib/uploads";
 
 export const dynamic = "force-dynamic";
@@ -67,9 +67,9 @@ export async function POST(request) {
         continue;
       }
       try {
-        const res = await fetch(new URL(encodeURI(p), request.nextUrl.origin), { cache: "no-store" });
+        const res = await fetch(new URL(encodeURI(sitePath(p)), request.nextUrl.origin), { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const blob = await put(`site${p}`, await res.arrayBuffer(), {
+        const blob = await put(`site${sitePath(p)}`, await res.arrayBuffer(), {
           access: "public",
           addRandomSuffix: false,
           allowOverwrite: true,
