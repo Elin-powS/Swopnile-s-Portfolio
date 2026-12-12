@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { isAdminRequest } from "@/lib/auth";
-import { getContent, saveSection, resetSection, storageMode } from "@/lib/content/store";
+import { getContent, saveSection, storageMode } from "@/lib/content/store";
 import { getSection, isValidSectionValue } from "@/lib/content/schema";
 import { uploadMode } from "@/lib/uploads";
 
@@ -56,13 +56,3 @@ export async function PUT(request) {
   return NextResponse.json({ ok: true });
 }
 
-// DELETE ?key= -> drop the saved copy so the section falls back to assets.js.
-export async function DELETE(request) {
-  const denied = await guard(request);
-  if (denied) return denied;
-  const key = request.nextUrl.searchParams.get("key");
-  if (!getSection(key)) return NextResponse.json({ error: "Unknown section" }, { status: 400 });
-  await resetSection(key);
-  revalidatePath("/");
-  return NextResponse.json({ ok: true });
-}

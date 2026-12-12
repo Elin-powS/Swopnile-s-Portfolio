@@ -33,10 +33,7 @@ A responsive, single-page personal portfolio built with **Next.js 15** and **Rea
 
 ## Overview
 
-The public site is a **single page, statically rendered** for speed. Its content comes from two places:
-
-1. **A Neon Postgres database** (free tier), edited through the admin panel at **`/admin`**. Each section is stored as one JSON document.
-2. **Defaults in [`assets/assets.js`](assets/assets.js)**, used for any section that has never been saved from the admin, or when no database is configured.
+The public site is a **single page, statically rendered** for speed. All of its content lives in **a Neon Postgres database** (free tier) and is edited through the admin panel at **`/admin`**. Each section is stored as one JSON document. The repository contains no content: no text, photos, certificates or videos, only the code and the site's own icons (`ui/`).
 
 When you save a section in the admin, the page is regenerated within seconds (Next.js on-demand revalidation), so changes go live without a redeploy. Images, videos and PDFs uploaded from the admin are stored in **Vercel Blob** (free tier).
 
@@ -128,8 +125,7 @@ Open **`/admin`** on the live site (or `http://localhost:3000/admin` locally) an
 - **Uploads**: every image, video and PDF field accepts either a pasted URL or an **Upload** button. Screenshot galleries support multiple uploads and reordering. Files go straight from the browser to Vercel Blob (up to 200 MB each; PNG, JPEG, WebP, GIF, SVG, MP4, WebM, PDF).
 - **Lists of short text** (tech tags, bullet points) are edited one per line.
 - **Save changes** saves one section at a time. Empty fields are removed automatically, and required fields are checked. An amber dot marks sections with unsaved edits, and the browser warns before leaving with unsaved changes.
-- **🗄️ Database → Move everything to the database** copies every section into Neon and uploads every image, PDF and video the site uses to Vercel Blob (under `site/`), so the live site loads all content from the database instead of `assets/assets.js`. It is safe to run again; it overwrites the same rows and files.
-- **Reset to default** discards the saved copy of a section and returns it to the version in `assets/assets.js`.
+- **🗄️ Database → Move everything to the database** copies every section into Neon and uploads every image, PDF and video the site uses to Vercel Blob (under `site/`). It only finds work when a section still refers to a file path served by the site itself. It is safe to run again; it overwrites the same rows and files.
 - Banners at the top of the admin say when the database or Blob storage is not connected.
 
 ### Password and recovery
@@ -151,13 +147,13 @@ Open **`/admin`** on the live site (or `http://localhost:3000/admin` locally) an
 Browser ──▶ app/page.js (server component, static + ISR)
               │  getContent()  ← lib/content/store.js
               │      ├─ Neon Postgres: table site_content (one JSON doc per section)
-              │      └─ fallback: defaults from assets/assets.js (lib/content/defaults.js)
+              │      └─ fallback: empty sections, or data/content.seed.json locally (lib/content/defaults.js)
               ▼
            Components/HomeClient.jsx (client: theme state) ──▶ section components (props only)
 
 Admin ──▶ /admin (client UI, schema-driven forms from lib/content/schema.js)
            ├─ POST/DELETE /api/admin/login         sign in / sign out (session cookie)
-           ├─ GET/PUT/DELETE /api/admin/content    read, save, reset a section → revalidatePath("/")
+           ├─ GET/PUT /api/admin/content           read, save a section → revalidatePath("/")
            ├─ POST /api/admin/upload               issues Vercel Blob upload tokens
            ├─ POST /api/admin/password             change password (signed in)
            └─ POST /api/admin/password/reset       forgot password (reset code)
@@ -165,7 +161,7 @@ middleware.js guards /admin/* and /api/admin/* (except the login and reset endpo
 ```
 
 - **Rendering**: the home page is statically generated and revalidated every 5 minutes, and immediately after each admin save.
-- **Storage fallbacks**: with no `DATABASE_URL`, local development saves to `data/content.local.json` and uploads to `public/uploads/` (both git-ignored); a production deployment without a database shows the `assets.js` defaults in read-only mode.
+- **Storage fallbacks**: with no `DATABASE_URL`, local development saves to `data/content.local.json` and uploads to `public/uploads/` (both git-ignored); a production deployment without a database shows empty sections in read-only mode. If the database is unreachable during revalidation, the last good page stays live.
 - **Database tables** (`site_content`, `admin_settings`) are created automatically on first use.
 
 ---
@@ -184,7 +180,7 @@ middleware.js guards /admin/* and /api/admin/* (except the login and reset endpo
 │   │   └── login/page.js            # Sign in + forgot password
 │   └── api/admin/
 │       ├── login/route.js           # Sign in / sign out
-│       ├── content/route.js         # Read / save / reset sections
+│       ├── content/route.js         # Read / save sections
 │       ├── upload/route.js          # Vercel Blob upload tokens (or local uploads in dev)
 │       └── password/                # Change password, reset with code
 ├── Components/
@@ -214,15 +210,12 @@ middleware.js guards /admin/* and /api/admin/* (except the login and reset endpo
 │   ├── uploads.js                   # Upload mode, allowed types, size limit
 │   └── content/
 │       ├── schema.js                # Section and field definitions (drives the admin)
-│       ├── defaults.js              # Default content from assets.js
+│       ├── defaults.js              # Empty sections, or the local seed file
 │       └── store.js                 # Neon / local-file storage
 ├── scripts/hash-password.mjs        # npm run admin:hash
 ├── middleware.js                    # Protects /admin and /api/admin
-├── assets/assets.js                 # Default content + UI icons
-├── public/
-│   ├── content/                     # Logos, icons and photos referenced by content
-│   ├── Magpie/                      # Magpie app screenshots and narrated demo video
-│   └── …                            # CV, certificate PDFs, other project screenshots
+├── ui/icons.js                      # Site design icons (logo, menu, arrows, theme toggle)
+├── public/                          # Only design files (footer background); no content
 ├── next.config.mjs                  # Blob image domains, optional distDir
 └── package.json
 ```
@@ -239,24 +232,9 @@ The navigation depends on these section ids. Keep them unchanged:
 
 ## Content Data Model
 
-Each section's shape is defined once in [`lib/content/schema.js`](lib/content/schema.js); the admin forms and the save validation are generated from it. The defaults live in [`assets/assets.js`](assets/assets.js):
+Each section's shape is defined once in [`lib/content/schema.js`](lib/content/schema.js); the admin forms and the save validation are generated from it. Section keys: `header`, `about`, `infoCards`, `tools`, `education`, `companyProjects`, `personalProjects`, `publications`, `achievements`, `experiences`, `sectionText`, `footer`.
 
-| Section key         | Default export in `assets.js` |
-| ------------------- | ----------------------------- |
-| `header`            | `headerData`                  |
-| `about`             | `aboutData`                   |
-| `infoCards`         | `infoList`                    |
-| `tools`             | `toolsData`                   |
-| `education`         | `educationData`               |
-| `companyProjects`   | `companyProjectsData`         |
-| `personalProjects`  | `workData`                    |
-| `publications`      | `publicationsData`            |
-| `achievements`      | `achievementsData`            |
-| `experiences`       | `experienceData`              |
-| `sectionText`       | `sectionText`                 |
-| `footer`            | `footerData`                  |
-
-Images in content are plain URL strings: either a path under `public/` (for example `/content/Markopolo.jpg`) or a Vercel Blob URL from an upload.
+Images in content are plain URL strings, normally Vercel Blob URLs from an upload.
 
 ### Project
 
@@ -339,7 +317,7 @@ npm install
 
 3. Open [http://localhost:3000](http://localhost:3000) for the site and [http://localhost:3000/admin](http://localhost:3000/admin) for the admin.
 
-Without a `DATABASE_URL`, local admin edits are saved to `data/content.local.json` and uploads to `public/uploads/`. Both are git-ignored and never affect the live site.
+To work with the real content locally, add the same `DATABASE_URL` and `BLOB_READ_WRITE_TOKEN` as production to `.env.local` (for example with `vercel env pull .env.local`); edits then go to the live database. Without a `DATABASE_URL`, the site starts with empty sections (or with `data/content.seed.json` if you place a copy of the content there), and admin edits are saved to `data/content.local.json` and uploads to `public/uploads/`. All of these are git-ignored and never affect the live site.
 
 ### Production build
 
@@ -427,10 +405,9 @@ Replaced or deleted uploads are not removed from Blob storage automatically; del
 
 The admin covers all content. For code-level changes:
 
-1. **Defaults**: edit `assets/assets.js` (used when a section has never been saved, or after **Reset to default**).
-2. **New fields**: add them to `lib/content/schema.js` so the admin can edit them, then render them in the component.
-3. **Metadata**: page title and description in `app/layout.js`.
-4. **Static files**: put them in `public/` and reference them by path.
+1. **New fields**: add them to `lib/content/schema.js` so the admin can edit them, then render them in the component.
+2. **Metadata**: page title and description in `app/layout.js`.
+3. **Design icons**: add the file to `ui/icons/` and export it from `ui/icons.js`. Content files (photos, PDFs, videos) are uploaded from the admin instead; `assets/` and `public/` content are git-ignored.
 
 ---
 

@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { assets } from "@/assets/assets";
+import { icons } from "@/ui/icons";
 
 const input =
   "w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-gray-900 focus:outline-none";
@@ -73,7 +73,7 @@ export default function AdminLogin() {
         className="w-full max-w-sm space-y-4 rounded-2xl bg-white p-8 shadow-sm"
       >
         <div className="flex flex-col items-center gap-2 pb-2">
-          <Image src={assets.logo} alt="Portfolio logo" className="w-36 h-auto" priority />
+          <Image src={icons.logo} alt="Portfolio logo" className="w-36 h-auto" priority />
           <h1 className="text-lg font-semibold">
             {mode === "login" ? "Portfolio admin" : "Reset password"}
           </h1>

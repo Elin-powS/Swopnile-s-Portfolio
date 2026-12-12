@@ -1,4 +1,4 @@
-import { assets } from "@/assets/assets";
+import { icons } from "@/ui/icons";
 import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 
@@ -22,7 +22,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
   return (
     <div>
       <div className="fixed top-0 right-0 w-full -z-10 translate-y-[-70%] dark:hidden">
-        <Image src={assets.header_bg_color} alt="" className="w-full" />
+        <Image src={icons.header_bg_color} alt="" className="w-full" />
       </div>
       <nav
         className={`w-full fixed px-5 lg:px-8 xl:px-[6%] py-2 flex items-center justify-between z-50
@@ -34,7 +34,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
       >
         <a href="#home">
           <Image
-            src={assets.logo}
+            src={icons.logo}
             alt=""
             className="w-44 max-sm:w-29 max-sm:mt-3 cursor-pointer shrink-0"
           />
@@ -88,7 +88,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
             onClick={() => setIsDarkMode((prev) => !prev)}
           >
             <Image
-              src={isDarkMode ? assets.sun_icon : assets.moon_icon}
+              src={isDarkMode ? icons.sun_icon : icons.moon_icon}
               alt=""
               className="md:flex w-6 "
             />
@@ -100,7 +100,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
           >
             Contact
             <Image
-              src={isDarkMode ? assets.arrow_icon_dark : assets.arrow_icon}
+              src={isDarkMode ? icons.arrow_icon_dark : icons.arrow_icon}
               alt=""
               className="hidden md:flex items-center w-3 transition-transform duration-300 group-hover:-rotate-225"
             />
@@ -112,7 +112,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
             onClick={openMenu}
           >
             <Image
-              src={isDarkMode ? assets.menu_white : assets.menu_black}
+              src={isDarkMode ? icons.menu_white : icons.menu_black}
               alt=""
               className="w-6"
             />
@@ -135,7 +135,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
             onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && closeMenu()}
           >
             <Image
-              src={isDarkMode ? assets.close_white : assets.close_black}
+              src={isDarkMode ? icons.close_white : icons.close_black}
               alt=""
               className="w-5 cursor-pointer"
             />

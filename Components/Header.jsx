@@ -1,4 +1,4 @@
-import { assets } from "@/assets/assets";
+import { icons } from "@/ui/icons";
 import Image from "next/image";
 import React from "react";
 import { motion } from "motion/react";
@@ -26,7 +26,7 @@ const Header = ({ header }) => {
         className="flex items-end gap-2 text-xl md:text-2xl mb-2 font-Ovo "
       >
         Hi I'm {header.name}
-        <Image src={assets.hand_icon} alt="" className="w-6" />
+        <Image src={icons.hand_icon} alt="" className="w-6" />
       </motion.h3>
       <motion.h1
         initial={{ y: -30, opacity: 0 }}
@@ -54,7 +54,7 @@ const Header = ({ header }) => {
         cursor-pointer hover:-translate-y-1 dark:bg-transparent"
       >
         Contact Me{" "}
-        <Image src={assets.right_arrow_white} alt="" className="w-4 transition-transform duration-300 group-hover:-rotate-270" />
+        <Image src={icons.right_arrow_white} alt="" className="w-4 transition-transform duration-300 group-hover:-rotate-270" />
       </motion.a>
         <motion.a
           initial={{ y: 30, opacity: 0 }}
@@ -66,7 +66,7 @@ const Header = ({ header }) => {
           className="px-10 py-3 border rounded-full border-gray-500 flex items-center gap-2 bg-white
           cursor-pointer  hover:-translate-y-1 hover:bg-lightHover duration-500 dark:text-black  dark:hover:bg-darkHover "
         >
-          My Resume <Image src={assets.download_icon} alt="" className="w-4" />
+          My Resume <Image src={icons.download_icon} alt="" className="w-4" />
         </motion.a>
       </div>
     </div>

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { assets } from "@/assets/assets";
+import { icons } from "@/ui/icons";
 import { SECTIONS } from "@/lib/content/schema";
 import { Fields, ListEditor, UploadModeContext, clean } from "@/Components/admin/FieldEditor";
 import PasswordPanel from "@/Components/admin/PasswordPanel";
@@ -99,16 +99,6 @@ export default function AdminDashboard() {
     }
   }
 
-  async function resetToDefault() {
-    if (!confirm(`Reset “${section.label}” to the version in assets.js? Your saved edits for this section will be lost.`)) return;
-    setBusy(true);
-    const res = await fetch(`/api/admin/content?key=${active}`, { method: "DELETE" });
-    setBusy(false);
-    if (!res.ok) return setStatus({ kind: "error", text: "Reset failed" });
-    await load();
-    setStatus({ kind: "ok", text: `${section.label} reset to default.` });
-  }
-
   async function signOut() {
     await fetch("/api/admin/login", { method: "DELETE" });
     window.location.href = "/admin/login";
@@ -121,7 +111,7 @@ export default function AdminDashboard() {
       <div className="flex min-h-screen flex-col md:flex-row">
         <aside className="border-b border-gray-200 bg-white md:sticky md:top-0 md:h-screen md:w-60 md:border-b-0 md:border-r">
           <div className="flex items-center gap-3 px-5 py-4">
-            <Image src={assets.logo} alt="Portfolio logo" className="w-24 h-auto" priority />
+            <Image src={icons.logo} alt="Portfolio logo" className="w-24 h-auto" priority />
             <span className="text-sm font-semibold text-gray-500">Admin</span>
           </div>
           <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col md:overflow-visible">
@@ -189,9 +179,6 @@ export default function AdminDashboard() {
             )}
             {!isPasswordTab && (
             <>
-            <button onClick={resetToDefault} disabled={busy} className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm hover:bg-gray-50 disabled:opacity-50 cursor-pointer">
-              Reset to default
-            </button>
             <button
               onClick={save}
               disabled={busy || !isDirty || modes.storage === "read-only"}

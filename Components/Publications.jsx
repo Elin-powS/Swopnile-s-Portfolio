@@ -1,4 +1,4 @@
-import { assets } from "@/assets/assets";
+import { icons } from "@/ui/icons";
 import Image from "next/image";
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
@@ -134,7 +134,7 @@ const PublicationCard = ({ pub, index }) => {
               >
                 View paper
                 <Image
-                  src={assets.right_arrow_bold}
+                  src={icons.right_arrow_bold}
                   alt=""
                   className="w-3 dark:invert transition-transform duration-300 group-hover:-rotate-45"
                 />
@@ -227,8 +227,8 @@ const Publications = ({ isDarkMode, publications: publicationsData = [], intro }
             <Image
               src={
                 isDarkMode
-                  ? assets.right_arrow_bold_dark
-                  : assets.right_arrow_bold
+                  ? icons.right_arrow_bold_dark
+                  : icons.right_arrow_bold
               }
               alt="arrow"
               className={`w-4 transition-transform duration-300 group-hover:-rotate-45 ${

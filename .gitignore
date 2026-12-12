@@ -48,3 +48,11 @@ next-env.d.ts
 /data/
 /public/uploads/
 /.next-verify/
+
+# Site content (text, images, PDFs, videos): stored in the database + Vercel Blob
+# and edited from /admin. The original files stay on the local machine only.
+/assets/
+/public/*
+!/public/_redirects
+!/public/footer-bg-color.png
+!/public/*.svg

@@ -1,4 +1,4 @@
-import { assets } from "@/assets/assets";
+import { icons } from "@/ui/icons";
 import Image from "next/image";
 import React, { useState } from "react";
 import { motion } from "motion/react";
@@ -129,7 +129,7 @@ const Contact = ({ isDarkMode }) => {
         text-white rounded-full mx-auto hover:bg-black duration-500 dark:bg-transparent dark:border-[0.5px] dark:hover:bg-darkHover"
         >
           Submit now
-          <Image src={assets.right_arrow_white} alt="" className="w-4" />
+          <Image src={icons.right_arrow_white} alt="" className="w-4" />
         </motion.button>
 
         <p className="mt-4" role="status" aria-live="polite">

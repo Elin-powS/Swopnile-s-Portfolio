@@ -1,4 +1,4 @@
-import { assets } from "@/assets/assets";
+import { icons } from "@/ui/icons";
 import Image from "next/image";
 import React from "react";
 
@@ -6,10 +6,10 @@ const Footer = ({ isDarkMode, footer = {} }) => {
   return (
     <div className="mt-20">
       <div className="text-center">
-        <Image src={assets.logo} alt="" className="w-36 mx-auto mb-2" />
+        <Image src={icons.logo} alt="" className="w-36 mx-auto mb-2" />
         <div className="w-max flex items-center gap-2 mx-auto">
           <Image
-            src={isDarkMode ? assets.mail_icon_dark : assets.mail_icon}
+            src={isDarkMode ? icons.mail_icon_dark : icons.mail_icon}
             alt=""
             className="w-6 "
           />
@@ -22,7 +22,7 @@ const Footer = ({ isDarkMode, footer = {} }) => {
           className="w-max flex items-center gap-2 mx-auto"
         >
           <Image
-            src={isDarkMode ? assets.fb_icon_dark : assets.fb_icon}
+            src={isDarkMode ? icons.fb_icon_dark : icons.fb_icon}
             alt=""
             className="w-8"
           />
@@ -35,7 +35,7 @@ const Footer = ({ isDarkMode, footer = {} }) => {
           className="w-max flex items-center gap-2 mx-auto"
         >
           <Image
-            src={isDarkMode ? assets.instra_icon_dark : assets.instra_icon}
+            src={isDarkMode ? icons.instra_icon_dark : icons.instra_icon}
             alt=""
             className="w-6 dark:w-13"
           />

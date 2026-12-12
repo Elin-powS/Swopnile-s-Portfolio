@@ -6,7 +6,7 @@ import { FreeMode, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/free-mode";
-import { assets } from "@/assets/assets";
+import { icons } from "@/ui/icons";
 import Image from "next/image";
 import Pop_Up from "./Pop_Up";
 
@@ -158,7 +158,7 @@ const Achievements = ({ isDarkMode, achievements: achievementsData = [], intro }
                     <div className="mt-2">
                       <Image
                         src={
-                          isDarkMode ? assets.arrow_icon_dark : assets.arrow_icon
+                          isDarkMode ? icons.arrow_icon_dark : icons.arrow_icon
                         }
                         alt=""
                         className="absolute bottom-5 left-5 w-[20px] h-[20px] text-black dark:text-white 
