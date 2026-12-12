@@ -345,7 +345,7 @@ export const workData = [
       "/Porfolio_Screenshot/Contact.png",
       
       "/Porfolio_Screenshot/Home_Mobile_Light.png",
-      "/Porfolio_Screenshot/Home_Navbar_Light.png",
+      "/Porfolio_Screenshot/Home_Navbar_light.png",
       "/Porfolio_Screenshot/Footer_Mobile_Dark.png"
     ],
     category: "Web",
@@ -371,8 +371,8 @@ export const workData = [
 
       "/Vehicle_Rental_App/reservation.jpg",
       "/Vehicle_Rental_App/fare.jpg",
-      "/Vehicle_Rental_App/accepted_reservation.jpg",
-      "/Vehicle_Rental_App/decline_reservation.jpg",
+      "/Vehicle_Rental_App/Accepted_reservation.jpg",
+      "/Vehicle_Rental_App/Decline_reservation.jpg",
       "/Vehicle_Rental_App/pending.jpg",
 
       "/Vehicle_Rental_App/admin.jpg",
