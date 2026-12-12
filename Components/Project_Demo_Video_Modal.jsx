@@ -135,7 +135,7 @@ const Project_Demo_Video_Modal = ({ project, onClose }) => {
                     transition-all duration-300 w-fit
                   "
                 >
-                  GitHub <span className="inline-block transition-transform duration-300 group-hover:-rotate-45">→</span>
+                  {project.linkLabel || "GitHub"} <span className="inline-block transition-transform duration-300 group-hover:-rotate-45">→</span>
                 </a>
               )}
             </div>
