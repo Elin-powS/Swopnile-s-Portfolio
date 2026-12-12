@@ -37,6 +37,39 @@ export default function HomeClient({ content }) {
     }
   }, [isDarkMode]);
 
+  // Section links (href="#about" etc.) scroll to the section without putting
+  // the "#about" into the address bar. Old links that arrive with a hash still
+  // open at that section, then the hash is removed from the URL.
+  useEffect(() => {
+    const smooth = () =>
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    const scrollTo = (id, behavior) => {
+      const target = id && document.getElementById(id);
+      if (!target) return false;
+      target.scrollIntoView({ behavior, block: "start" });
+      return true;
+    };
+    const cleanUrl = () =>
+      history.replaceState(history.state, "", window.location.pathname + window.location.search);
+
+    const onClick = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target.closest?.('a[href^="#"]');
+      if (!link) return;
+      const id = decodeURIComponent(link.getAttribute("href").slice(1));
+      if (!scrollTo(id, smooth())) return;
+      e.preventDefault();
+      if (window.location.hash) cleanUrl();
+    };
+
+    if (window.location.hash) {
+      scrollTo(decodeURIComponent(window.location.hash.slice(1)), "auto");
+      cleanUrl();
+    }
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   const intro = content.sectionText || {};
 
   return (
