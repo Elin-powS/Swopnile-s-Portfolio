@@ -96,6 +96,7 @@ export async function POST(request) {
     }
     for (const key of SECTION_KEYS) await saveSection(key, next[key]);
     revalidatePath("/");
+    revalidatePath("/api/content");
     return NextResponse.json({
       ok: true,
       sections: SECTION_KEYS.length,

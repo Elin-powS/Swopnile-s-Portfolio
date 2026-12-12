@@ -317,7 +317,7 @@ npm install
 
 3. Open [http://localhost:3000](http://localhost:3000) for the site and [http://localhost:3000/admin](http://localhost:3000/admin) for the admin.
 
-To work with the real content locally, add the same `DATABASE_URL` and `BLOB_READ_WRITE_TOKEN` as production to `.env.local` (for example with `vercel env pull .env.local`); edits then go to the live database. Without a `DATABASE_URL`, the site starts with empty sections (or with `data/content.seed.json` if you place a copy of the content there), and admin edits are saved to `data/content.local.json` and uploads to `public/uploads/`. All of these are git-ignored and never affect the live site.
+To work with the real content locally, add the same `DATABASE_URL` and `BLOB_READ_WRITE_TOKEN` as production to `.env.local` (for example with `vercel env pull .env.local`); edits then go to the live database. Without a `DATABASE_URL`, the site shows the live content, read from the public `/api/content` endpoint of the deployed site (set `CONTENT_SOURCE_URL` to use another deployment; offline it falls back to `data/content.seed.json` or empty sections), and admin edits are saved to `data/content.local.json` and uploads to `public/uploads/`. All of these are git-ignored and never affect the live site.
 
 ### Production build
 

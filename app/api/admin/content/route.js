@@ -53,6 +53,7 @@ export async function PUT(request) {
     return NextResponse.json({ error: err.message }, { status: 503 });
   }
   revalidatePath("/");
+  revalidatePath("/api/content");
   return NextResponse.json({ ok: true });
 }
 
