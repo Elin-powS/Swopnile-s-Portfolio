@@ -303,6 +303,9 @@ const Experiences = ({ isDarkMode, experiences: experienceData = [], intro }) =>
                       <div className="mt-4 flex justify-end">
                         <a
                           href={link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
                           className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium px-4 py-1.5 rounded-full border border-gray-300 dark:border-white/30 text-gray-700 dark:text-white hover:bg-black hover:text-white hover:border-black dark:hover:bg-white dark:hover:text-black transition-all duration-300"
                         >
                           Read More
