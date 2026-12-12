@@ -5,8 +5,10 @@ import { assets } from "@/assets/assets";
 import { SECTIONS } from "@/lib/content/schema";
 import { Fields, ListEditor, UploadModeContext, clean } from "@/Components/admin/FieldEditor";
 import PasswordPanel from "@/Components/admin/PasswordPanel";
+import DatabasePanel from "@/Components/admin/DatabasePanel";
 
 const PASSWORD_TAB = "__password";
+const DATABASE_TAB = "__database";
 
 const STORAGE_NOTE = {
   database: null,
@@ -58,8 +60,14 @@ export default function AdminDashboard() {
     return <main className="p-10 text-gray-600">{status.text || "Loading…"}</main>;
   }
 
-  const isPasswordTab = active === PASSWORD_TAB;
-  const section = SECTIONS.find((s) => s.key === active) || { key: active, label: "Password", kind: "object", fields: [] };
+  const isDatabaseTab = active === DATABASE_TAB;
+  const isPasswordTab = active === PASSWORD_TAB || isDatabaseTab;
+  const section = SECTIONS.find((s) => s.key === active) || {
+    key: active,
+    label: isDatabaseTab ? "Database" : "Password",
+    kind: "object",
+    fields: [],
+  };
   const value = content[active] ?? (section.kind === "list" ? [] : {});
   const setValue = (v) => setContent({ ...content, [active]: v });
   const isDirty = dirtyKeys.includes(active);
@@ -138,10 +146,21 @@ export default function AdminDashboard() {
                 setStatus({ kind: "", text: "" });
               }}
               className={`mt-0 shrink-0 rounded-lg px-3 py-2 text-left text-sm cursor-pointer md:mt-3 md:border-t md:border-gray-200 ${
-                isPasswordTab ? "bg-gray-900 text-white" : "text-gray-700 hover:bg-gray-100"
+                active === PASSWORD_TAB ? "bg-gray-900 text-white" : "text-gray-700 hover:bg-gray-100"
               }`}
             >
               🔒 Password
+            </button>
+            <button
+              onClick={() => {
+                setActive(DATABASE_TAB);
+                setStatus({ kind: "", text: "" });
+              }}
+              className={`shrink-0 rounded-lg px-3 py-2 text-left text-sm cursor-pointer ${
+                isDatabaseTab ? "bg-gray-900 text-white" : "text-gray-700 hover:bg-gray-100"
+              }`}
+            >
+              🗄️ Database
             </button>
           </nav>
           <div className="hidden gap-2 px-5 py-4 md:flex md:flex-col">
@@ -185,7 +204,9 @@ export default function AdminDashboard() {
           </div>
 
           <div key={`${active}-${editorKey}`} className="max-w-3xl space-y-5">
-            {isPasswordTab ? (
+            {isDatabaseTab ? (
+              <DatabasePanel onDone={load} />
+            ) : isPasswordTab ? (
               <PasswordPanel />
             ) : section.kind === "list" ? (
               <ListEditor fields={section.fields} itemTitle={section.itemTitle} value={value} onChange={setValue} />

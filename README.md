@@ -120,6 +120,7 @@ Open **`/admin`** on the live site (or `http://localhost:3000/admin` locally) an
 | Section intros      | The intro paragraph under each section heading |
 | Footer              | Email, social links, footer links, copyright |
 | 🔒 Password         | Change the admin password |
+| 🗄️ Database         | Move all content into the database and all files into Vercel Blob |
 
 ### How editing works
 
@@ -127,6 +128,7 @@ Open **`/admin`** on the live site (or `http://localhost:3000/admin` locally) an
 - **Uploads**: every image, video and PDF field accepts either a pasted URL or an **Upload** button. Screenshot galleries support multiple uploads and reordering. Files go straight from the browser to Vercel Blob (up to 200 MB each; PNG, JPEG, WebP, GIF, SVG, MP4, WebM, PDF).
 - **Lists of short text** (tech tags, bullet points) are edited one per line.
 - **Save changes** saves one section at a time. Empty fields are removed automatically, and required fields are checked. An amber dot marks sections with unsaved edits, and the browser warns before leaving with unsaved changes.
+- **🗄️ Database → Move everything to the database** copies every section into Neon and uploads every image, PDF and video the site uses to Vercel Blob (under `site/`), so the live site loads all content from the database instead of `assets/assets.js`. It is safe to run again; it overwrites the same rows and files.
 - **Reset to default** discards the saved copy of a section and returns it to the version in `assets/assets.js`.
 - Banners at the top of the admin say when the database or Blob storage is not connected.
 
