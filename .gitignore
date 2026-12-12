@@ -42,7 +42,6 @@ next-env.d.ts
 
 # Spec-driven development artifacts (local only, never commit)
 /specs/
-/CLAUDE.md
 /Ref/
 
 # Admin panel: local-only content and uploads (used when no database/Blob is configured)
