@@ -151,7 +151,7 @@ const ProjectCard = ({ project, index }) => {
 
           {/* Actions */}
           {(project.demo || href) && (
-          <div className="flex items-center gap-3 mt-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 mt-6">
             {project.demo && (
               <button
                 onClick={() => setShowModal(true)}
@@ -165,7 +165,7 @@ const ProjectCard = ({ project, index }) => {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-1.5 text-sm font-medium px-5 py-2 rounded-full border border-gray-300 dark:border-white/30 text-gray-700 dark:text-white hover:bg-white dark:hover:bg-white hover:text-black dark:hover:text-black duration-300 hover:-translate-y-1 transition-all"
+              className="group ml-auto flex items-center gap-1.5 text-sm font-medium px-5 py-2 rounded-full border border-gray-300 dark:border-white/30 text-gray-700 dark:text-white hover:bg-white dark:hover:bg-white hover:text-black dark:hover:text-black duration-300 hover:-translate-y-1 transition-all"
             >
               {project.linkLabel || "GitHub"}
               <Image
